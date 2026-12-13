@@ -43,7 +43,7 @@ It configures Git to use `.githooks/`.
 The `commit-msg` hook enforces this Conventional Commit subject format:
 
 ```text
-type(scope): imperative description
+type(scope): description
 ```
 
 Examples:
@@ -53,9 +53,12 @@ feat(cache): add weighted eviction
 fix(shell): preserve focus after navigation
 docs: explain local development
 chore: update repository tooling
+ui: improve mobile navigation
+security(auth): validate redirect targets
+feat(api)!: change response envelope
 ```
 
-Allowed types are `feat`, `fix`, `docs`, `style`, `refactor`, `perf`, `test`, `build`, `ci`, `chore`, and `revert`.
+Allowed types are `feat`, `fix`, `docs`, `style`, `refactor`, `perf`, `test`, `build`, `ci`, `chore`, `revert`, `ui`, `deps`, `security`, `release`, and `hotfix`. The scope is optional and is not restricted to a predefined vocabulary. Append `!` after the type or scope to mark a breaking change, and use a `BREAKING CHANGE:` footer when additional migration detail is needed.
 
 ## Adopt an optional profile
 
