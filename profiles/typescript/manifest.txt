@@ -1,0 +1,4 @@
+# Paths copied into the target repository, relative to its root.
+eslint.config.js
+.prettierrc.json
+.prettierignore

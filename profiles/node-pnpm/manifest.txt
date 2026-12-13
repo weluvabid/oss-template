@@ -1,0 +1,6 @@
+# Paths copied into the target repository, relative to its root.
+.node-version
+.npmrc
+.github/workflows/ci.yml
+.github/dependabot.yml
+.githooks/pre-commit

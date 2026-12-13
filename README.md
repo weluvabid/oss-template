@@ -62,11 +62,33 @@ Allowed types are `feat`, `fix`, `docs`, `style`, `refactor`, `perf`, `test`, `b
 
 ## Adopt an optional profile
 
-Read the profile's `README.md` before copying files. Each profile documents:
-- Which files to copy.
-- Required development dependencies.
-- Required package scripts.
-- What is intentionally excluded.
+Use the profile installer from the root of the target Git repository. It is POSIX
+shell and does not require Node.js, pnpm, or Python:
+
+```sh
+# Interactive profile selection
+sh /path/to/oss-template/scripts/adopt-profile.sh
+
+# Select profiles explicitly
+sh /path/to/oss-template/scripts/adopt-profile.sh node-pnpm typescript
+
+# Preview without changing files
+sh /path/to/oss-template/scripts/adopt-profile.sh --dry-run node-pnpm
+
+# List available profiles
+sh /path/to/oss-template/scripts/adopt-profile.sh --list
+```
+
+The installer:
+- Requires the current directory to be inside the target Git worktree.
+- Reads each profile's `manifest.txt` as the authoritative list of files to adopt.
+- Shows the complete plan and asks for confirmation before copying.
+- Never overwrites existing files; conflicting files are skipped.
+- Is safe to rerun: already-adopted files are skipped.
+- Does not install dependencies or modify `package.json`; follow the selected profile's `README.md` for those project-specific steps.
+
+Review the profile's `README.md` before adoption. Each profile documents required
+development dependencies, package scripts, and intentional exclusions.
 
 ## Repository setup after creation
 
